@@ -34,14 +34,6 @@ The suggestion is rule-based (no internet or API needed):
 | IDE | Android Studio with Gemini |
 | Version control | Git and GitHub |
 
-## Screenshots
-
-Add your screenshots to a `screenshots` folder and update the file names below.
-
-| Home | Subjects | Notes | Study Helper |
-|---|---|---|---|
-| ![Home](screenshots/home.png) | ![Subjects](screenshots/subjects.png) | ![Notes](screenshots/notes.png) | ![Study Helper](screenshots/study_helper.png) |
-
 ## How to Run
 
 1. Install **Android Studio** (latest stable version).
