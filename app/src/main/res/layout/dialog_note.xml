@@ -8,7 +8,7 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Note Title">
+        android:hint="@string/dialog_note_title">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_note_title"
@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:hint="Note Content">
+        android:hint="@string/dialog_note_content">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_note_content"
@@ -38,7 +38,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Subject"
+        android:text="@string/subject_label"
         android:textSize="14sp"
         android:textStyle="bold" />
 

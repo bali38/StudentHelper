@@ -24,14 +24,23 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
     private List<Note> notes = new ArrayList<>();
     private final Map<Long, String> subjectMap = new HashMap<>();
     private final OnNoteClickListener listener;
+    private OnNoteLongClickListener longClickListener;
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault());
 
     public interface OnNoteClickListener {
         void onNoteClick(Note note);
     }
 
+    public interface OnNoteLongClickListener {
+        void onNoteLongClick(Note note);
+    }
+
     public NoteAdapter(OnNoteClickListener listener) {
         this.listener = listener;
+    }
+
+    public void setOnNoteLongClickListener(OnNoteLongClickListener longClickListener) {
+        this.longClickListener = longClickListener;
     }
 
     public void setNotes(List<Note> notes) {
@@ -76,6 +85,13 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
             if (listener != null) {
                 listener.onNoteClick(note);
             }
+        });
+
+        holder.itemView.setOnLongClickListener(v -> {
+            if (longClickListener != null) {
+                longClickListener.onNoteLongClick(note);
+            }
+            return false;
         });
     }
 

@@ -29,4 +29,7 @@ public interface NoteDao {
 
     @Query("SELECT * FROM notes WHERE subjectId = :subjectId ORDER BY dateCreated DESC")
     LiveData<List<Note>> getNotesBySubject(long subjectId);
+
+    @Query("SELECT * FROM notes WHERE dateCreated >= :sevenDaysAgo ORDER BY dateCreated DESC")
+    LiveData<List<Note>> getRecentNotes(long sevenDaysAgo);
 }

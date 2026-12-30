@@ -8,7 +8,7 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Subject Name">
+        android:hint="@string/dialog_subject_name">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edit_subject_name"
@@ -23,7 +23,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Expertise Level (0-100)"
+        android:text="@string/expertise_level"
         android:textSize="14sp"
         android:textStyle="bold" />
 

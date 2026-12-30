@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:title="Home" />
+        <item
+            android:id="@+id/nav_notes"
+            android:icon="@android:drawable/ic_menu_edit"
+            android:title="Notes" />
+        <item
+            android:id="@+id/nav_subjects"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="Subjects" />
+        <item
+            android:id="@+id/nav_study_helper"
+            android:icon="@android:drawable/ic_menu_help"
+            android:title="Study Helper" />
+        <item
+            android:id="@+id/action_about"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="About" />
+        <item
+            android:id="@+id/action_logout"
+            android:icon="@android:drawable/ic_menu_close_clear_cancel"
+            android:title="Logout" />
+    </group>
+</menu>

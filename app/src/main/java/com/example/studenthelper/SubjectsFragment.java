@@ -37,7 +37,25 @@ public class SubjectsFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         recyclerView.setHasFixedSize(true);
 
-        adapter = new SubjectAdapter(this::showEditDeleteDialog);
+        adapter = new SubjectAdapter(this::showEditDeleteDialog, new SubjectAdapter.OnSubjectMenuClickListener() {
+            @Override
+            public void onEdit(Subject subject) {
+                showEditDeleteDialog(subject);
+            }
+
+            @Override
+            public void onDelete(Subject subject) {
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle("Delete Subject")
+                        .setMessage("Are you sure you want to delete " + subject.getName() + "?")
+                        .setPositiveButton("Delete", (d, w) -> {
+                            subjectViewModel.delete(subject);
+                            Toast.makeText(requireContext(), "Subject deleted", Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show();
+            }
+        });
         recyclerView.setAdapter(adapter);
 
         subjectViewModel = new ViewModelProvider(this).get(SubjectViewModel.class);

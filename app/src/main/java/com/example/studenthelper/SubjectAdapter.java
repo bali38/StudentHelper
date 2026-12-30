@@ -3,6 +3,8 @@ package com.example.studenthelper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.PopupMenu;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -18,13 +20,20 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
 
     private List<Subject> subjects = new ArrayList<>();
     private final OnSubjectClickListener listener;
+    private final OnSubjectMenuClickListener menuListener;
 
     public interface OnSubjectClickListener {
         void onSubjectClick(Subject subject);
     }
 
-    public SubjectAdapter(OnSubjectClickListener listener) {
+    public interface OnSubjectMenuClickListener {
+        void onEdit(Subject subject);
+        void onDelete(Subject subject);
+    }
+
+    public SubjectAdapter(OnSubjectClickListener listener, OnSubjectMenuClickListener menuListener) {
         this.listener = listener;
+        this.menuListener = menuListener;
     }
 
     public void setSubjects(List<Subject> subjects) {
@@ -52,6 +61,27 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
                 listener.onSubjectClick(subject);
             }
         });
+
+        holder.menuButton.setOnClickListener(v -> {
+            PopupMenu popupMenu = new PopupMenu(v.getContext(), holder.menuButton);
+            popupMenu.inflate(R.menu.subject_popup_menu);
+            popupMenu.setOnMenuItemClickListener(item -> {
+                int itemId = item.getItemId();
+                if (itemId == R.id.popup_edit) {
+                    if (menuListener != null) {
+                        menuListener.onEdit(subject);
+                    }
+                    return true;
+                } else if (itemId == R.id.popup_delete) {
+                    if (menuListener != null) {
+                        menuListener.onDelete(subject);
+                    }
+                    return true;
+                }
+                return false;
+            });
+            popupMenu.show();
+        });
     }
 
     @Override
@@ -63,12 +93,14 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
         TextView nameTextView;
         TextView expertiseValTextView;
         ProgressBar progressBar;
+        ImageButton menuButton;
 
         public SubjectViewHolder(@NonNull View itemView) {
             super(itemView);
             nameTextView = itemView.findViewById(R.id.text_subject_name);
             expertiseValTextView = itemView.findViewById(R.id.text_subject_expertise_val);
             progressBar = itemView.findViewById(R.id.progress_subject_expertise);
+            menuButton = itemView.findViewById(R.id.button_subject_menu);
         }
     }
 }

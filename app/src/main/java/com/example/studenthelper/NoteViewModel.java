@@ -23,6 +23,7 @@ public class NoteViewModel extends AndroidViewModel {
     private final LiveData<List<Subject>> allSubjects;
     private final MutableLiveData<String> searchQuery = new MutableLiveData<>("");
     private final LiveData<List<Note>> filteredNotes;
+    private final LiveData<List<Note>> recentNotes;
 
     public NoteViewModel(@NonNull Application application) {
         super(application);
@@ -38,10 +39,17 @@ public class NoteViewModel extends AndroidViewModel {
                 return noteDao.searchNotes(query.trim());
             }
         });
+
+        long sevenDaysAgo = System.currentTimeMillis() - (7L * 24 * 60 * 60 * 1000);
+        recentNotes = noteDao.getRecentNotes(sevenDaysAgo);
     }
 
     public LiveData<List<Note>> getFilteredNotes() {
         return filteredNotes;
+    }
+
+    public LiveData<List<Note>> getRecentNotes() {
+        return recentNotes;
     }
 
     public LiveData<List<Subject>> getAllSubjects() {

@@ -1,3 +1,74 @@
 <resources>
     <string name="app_name">Student Helper</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="signin_subtitle">Sign in to continue to Student Helper</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+    <string name="login_button">Login</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="register_button">Register</string>
+    <string name="default_creds">Default credentials: student@test.com / 123456</string>
+
+    <string name="create_account">Create Account</string>
+    <string name="signup_subtitle">Sign up to get started with Student Helper</string>
+    <string name="full_name_hint">Full Name</string>
+    <string name="password_hint_len">Password (at least 6 chars)</string>
+    <string name="confirm_password_hint">Confirm Password</string>
+
+    <string name="reset_password_title">Reset Password</string>
+    <string name="forgot_subtitle">Enter your registered email to reset your password</string>
+    <string name="continue_button">Continue</string>
+
+    <string name="new_password_title">New Password</string>
+    <string name="new_password_subtitle">Enter your new secure password</string>
+    <string name="save_new_password">Save New Password</string>
+
+    <string name="app_logo_desc">App Logo</string>
+
+    <string name="welcome_home">Welcome Back, Student! 📚</string>
+    <string name="home_subtitle">Here is your study overview and dashboard.</string>
+    <string name="total_subjects">Total Subjects</string>
+    <string name="total_notes">Total Notes</string>
+    <string name="improvement_target">Target for Improvement (Weakest Subject)</string>
+    <string name="no_subjects_yet">No subjects yet</string>
+    <string name="subjects_overview">Subjects Expertise Overview</string>
+    <string name="home_empty">No subjects or notes added yet. Start by adding a subject!</string>
+    <string name="user_avatar_desc">User Avatar</string>
+    <string name="logout">Logout</string>
+    <string name="quick_nav">Quick Navigation</string>
+
+    <string name="notes_title">Notes</string>
+    <string name="subjects_title">Subjects</string>
+    <string name="study_helper_title">Study Helper</string>
+    <string name="profile_title">Profile</string>
+
+    <string name="search_notes_hint">Search notes...</string>
+    <string name="add_note_desc">Add Note</string>
+    <string name="notes_empty">No notes found.\nTap + to create a note!</string>
+    <string name="recent_empty">No recent notes in the last 7 days.</string>
+
+    <string name="subjects_empty">No subjects added yet.\nTap + to add one!</string>
+    <string name="add_subject_desc">Add Subject</string>
+
+    <string name="ai_study_helper">AI Study Helper</string>
+    <string name="study_helper_subtitle">Enter a topic and select your subject to get tailored study recommendations.</string>
+    <string name="study_topic_hint">What do you want to study?</string>
+    <string name="select_subject">Select Subject</string>
+    <string name="get_recommendation">Get Study Recommendation</string>
+    <string name="rec_study_mode">Recommended Study Mode</string>
+    <string name="why_this_mode">Why this mode?</string>
+    <string name="ready_made_prompt">Ready-Made Prompt</string>
+    <string name="copy_to_clipboard">Copy to Clipboard</string>
+
+    <string name="dialog_subject_name">Subject Name</string>
+    <string name="expertise_level">Expertise Level (0-100)</string>
+    <string name="dialog_note_title">Note Title</string>
+    <string name="dialog_note_content">Note Content</string>
+    <string name="subject_label">Subject</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <string name="tab_all_notes">All Notes</string>
+    <string name="tab_recent">Recent</string>
 </resources>
